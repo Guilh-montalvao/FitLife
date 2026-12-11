@@ -29,3 +29,12 @@ export const brands = [...new Set(products.map(p => p.brand))].sort();
 export const featured = ['gold-whey-adaptogen','creatina-dux-nutrition','vitamina-d-new-millen','l-glutamina-nutropia'].map(s => products.find(p => p.slug === s)!);
 export const instagram = 'https://www.instagram.com/soul.fitlife/';
 export const conversation = 'https://ig.me/m/soul.fitlife';
+/** Preencha apenas com dígitos com DDI+DDD (ex: '5571999999999') quando tiver o WhatsApp oficial */
+export const whatsappNumber: string = '';
+export function getContactUrl(message?: string) {
+ if (whatsappNumber) {
+  const base = `https://wa.me/${whatsappNumber.replace(/\D/g, '')}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+ }
+ return conversation;
+}
